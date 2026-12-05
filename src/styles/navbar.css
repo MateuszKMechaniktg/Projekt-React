@@ -1,0 +1,45 @@
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background: #191c29;
+    flex-wrap: wrap;
+    gap: 15px;
+    color: #7268ff;
+}
+
+.navbar a:hover {
+    color: #9985ff;
+    transition: color .3s ease;
+}
+
+.logo {
+    font-size: 50px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-links {
+    font-size: 35px;
+    display: flex;
+    gap: 40px;
+}
+
+@media (max-width: 1000px) {
+    .navbar {
+        flex-direction: column;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+}
+
+a.active {
+    text-decoration: underline;
+}

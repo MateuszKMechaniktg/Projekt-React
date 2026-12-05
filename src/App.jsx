@@ -1,3 +1,4 @@
+import Navbar from "./components/Navbar";
 import useGames from "./hooks/useGames";
 
 function App() {
@@ -12,19 +13,18 @@ function App() {
     }
 
     return (
-        <div>
-            <h1>GameFinder</h1>
+        <><Navbar />
             <div>
                 {games.map((game) => (
                     <div key={game.id} style={{ marginTop: "20px" }}>
                         <h2>{game.name}</h2>
-                        <p>Rating: {game.rating}</p>
-                        <p>Data premiery: {game.released}</p>
+                        <p style={{ color: "gray" }}>Rating: {game.rating}</p>
+                        <p style={{ color: "gray" }}>Data premiery: {game.released}</p>
                         <img src={game.background_image} alt={game.name} width="200" />
                     </div>
                 ))}
             </div>
-        </div>
+        </>
     );
 }
 
