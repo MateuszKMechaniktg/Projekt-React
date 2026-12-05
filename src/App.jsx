@@ -1,18 +1,15 @@
-import { useEffect, useState } from "react";
-import { getGames } from "./services/api";
+import useGames from "./hooks/useGames";
 
 function App() {
-    const [games, setGames] = useState([]);
+    const { games, loading, error } = useGames();
 
-    useEffect(() => {
-        getGames()
-            .then((games) => {
-                setGames(games);
-            })
-            .catch((error) => {
-                console.log("Błąd API:", error);
-            });
-    }, []);
+    if (loading) {
+        return <p>Ładowanie gier...</p>;
+    }
+
+    if (error) {
+        return <p>{error}</p>;
+    }
 
     return (
         <div>
@@ -23,7 +20,7 @@ function App() {
                         <h2>{game.name}</h2>
                         <p>Rating: {game.rating}</p>
                         <p>Data premiery: {game.released}</p>
-                        <img src={game.background_image} width="200" />
+                        <img src={game.background_image} alt={game.name} width="200" />
                     </div>
               ))}
             </div>
