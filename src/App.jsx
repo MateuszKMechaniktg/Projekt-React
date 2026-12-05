@@ -1,6 +1,7 @@
 import Navbar from "./components/Navbar";
 import useGames from "./hooks/useGames";
 import GameList from "./components/GameList";
+import Footer from "./components/Footer";
 
 function App() {
     const { games, loading, error } = useGames();
@@ -17,6 +18,7 @@ function App() {
         <>
             <Navbar />
             <GameList games={games} />
+            <Footer />
         </>
     );
 }

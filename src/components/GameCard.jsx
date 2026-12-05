@@ -1,4 +1,3 @@
-
 import { Link } from "react-router-dom";
 import { FaStar, FaHeart } from "react-icons/fa";
 import { useFavorites } from "../context/FavoritesContext";
