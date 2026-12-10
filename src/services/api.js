@@ -2,12 +2,11 @@ const API_KEY = import.meta.env.VITE_RAWG_API_KEY;
 
 const BASE_URL = "https://api.rawg.io/api";
 
-export async function getGames(search = "", genre = "") {
+export async function getGames(search = "", genre = "", tag = "") {
   const params = new URLSearchParams({
     key: API_KEY,
     page_size: 20,
-    exclude_additions: "true",
-    search_precise: "true"
+    exclude_additions: "true"
   });
 
   if (search) {
@@ -16,6 +15,10 @@ export async function getGames(search = "", genre = "") {
 
   if (genre) {
     params.append("genres", genre);
+  }
+
+  if (tag) {
+    params.append("tags", tag);
   }
 
   const response = await fetch(
@@ -35,6 +38,7 @@ export async function getGames(search = "", genre = "") {
   );
 }
 
+
 export async function getGenres() {
   const response = await fetch(
     `${BASE_URL}/genres?key=${API_KEY}`
@@ -42,6 +46,25 @@ export async function getGenres() {
 
   if (!response.ok) {
     throw new Error("Nie udało się pobrać gatunków");
+  }
+
+  const data = await response.json();
+  return data.results;
+}
+
+
+export async function getTags() {
+  const params = new URLSearchParams({
+    key: API_KEY,
+    page_size: 40
+  });
+
+  const response = await fetch(
+    `${BASE_URL}/tags?${params.toString()}`
+  );
+
+  if (!response.ok) {
+    throw new Error("Nie udało się pobrać tagów");
   }
 
   const data = await response.json();

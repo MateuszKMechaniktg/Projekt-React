@@ -8,8 +8,10 @@ function Search() {
     const [search, setSearch] = useState("");
     const [query, setQuery] = useState("");
     const [genre, setGenre] = useState("");
+    const [tag, setTag] = useState("");
 
-    const { games, genres, loading, error } = useGames(query, genre);
+    const { games, genres, tags, loading, error } =
+        useGames(query, genre, tag);
 
     const handleSubmit = (e) => {
         e.preventDefault();
@@ -29,14 +31,31 @@ function Search() {
                         onChange={(e) => setSearch(e.target.value)}
                     />
 
+
                     <div className="select-wrapper">
                         <select
                             value={genre}
                             onChange={(e) => setGenre(e.target.value)}
                         >
-                            <option value="">Wszystkie</option>
+                            <option value="">Gatunki</option>
 
                             {genres.map((item) => (
+                                <option key={item.id} value={item.slug}>
+                                    {item.name}
+                                </option>
+                            ))}
+                        </select>
+                    </div>
+
+
+                    <div className="select-wrapper">
+                        <select
+                            value={tag}
+                            onChange={(e) => setTag(e.target.value)}
+                        >
+                            <option value="">Tagi</option>
+
+                            {tags.map((item) => (
                                 <option key={item.id} value={item.slug}>
                                     {item.name}
                                 </option>
@@ -54,15 +73,15 @@ function Search() {
                 <p className="loader">Ładowanie gier...</p>
             )}
 
-            {error && <p className="error-message">{error}</p>}
+            {error && (<p className="error-message">{error}</p>)}
 
-            {!loading && !error && (query || genre) && games.length === 0 && (
+            {!loading && !error && (query || genre || tag) && games.length === 0 && (
                 <p className="error-message">
                     Nie znaleziono gier.
                 </p>
             )}
 
-            {!loading && !error && (query || genre) && games.length > 0 && (
+            {!loading && !error && (query || genre || tag) && games.length > 0 && (
                 <>
                     <h2>Wyniki wyszukiwania</h2>
                     <GameList games={games} />
