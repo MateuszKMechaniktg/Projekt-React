@@ -45,3 +45,68 @@ header p {
         font-size: 12px;
     }
 }
+
+form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+form input {
+    width: 100%;
+    max-width: 550px;
+    padding: 18px 22px;
+    font-size: 20px;
+    color: white;
+    background-color: #1b1e2b;
+    border: 2px solid #303448;
+    border-radius: 12px;
+    outline: none;
+    transition: 0.3s;
+}
+
+form input:focus {
+    border-color: #7865ff;
+    box-shadow: 0 0 12px rgba(120, 101, 255, 0.25);
+}
+
+form button {
+    padding: 18px 30px;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+    background-color: #7865ff;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+form button:hover {
+    background-color: #604be8;
+}
+
+
+@media (max-width: 700px) {
+    form {
+        flex-direction: column;
+        width: 100%;
+        gap: 12px;
+        margin: 25px auto 35px;
+    }
+
+    form input {
+        max-width: 100%;
+        font-size: 15px;
+        padding: 14px;
+    }
+
+    form button {
+        width: 100%;
+        font-size: 16px;
+        padding: 14px;
+    }
+
+}
