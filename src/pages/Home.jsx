@@ -1,7 +1,5 @@
-import Navbar from "../components/Navbar";
 import useGames from "../hooks/useGames";
 import GameList from "../components/GameList";
-import Footer from "../components/Footer";
 import "../styles/header.css";
 
 function Home() {
@@ -9,7 +7,6 @@ function Home() {
 
     return (
         <>
-            <Navbar />
             <div className="container">
                 <header>
                     <h1>Witaj w GameFinder!</h1>
@@ -34,7 +31,6 @@ function Home() {
                     <GameList games={games} />
                 )}
             </div>
-            <Footer />
         </>
     );
 }

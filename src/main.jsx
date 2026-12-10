@@ -4,14 +4,14 @@ import { BrowserRouter } from 'react-router-dom'
 
 import './global.css'
 import { FavoritesProvider } from './context/FavoritesContext.jsx'
-import Home from './pages/Home.jsx'
+import App from './App.jsx'
 
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
       <FavoritesProvider>
-        <Home />
+        <App />
       </FavoritesProvider>
     </BrowserRouter>
   </StrictMode>
