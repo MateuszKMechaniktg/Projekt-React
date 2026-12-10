@@ -1,8 +1,8 @@
-
 import { useState } from "react";
 import useGames from "../hooks/useGames";
 import GameList from "../components/GameList";
 import "../styles/header.css";
+import "../styles/form.css";
 
 function Search() {
     const [search, setSearch] = useState("");

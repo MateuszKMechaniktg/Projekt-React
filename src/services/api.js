@@ -70,3 +70,16 @@ export async function getTags() {
   const data = await response.json();
   return data.results;
 }
+
+
+export async function getGameDetails(id) {
+  const response = await fetch(
+    `${BASE_URL}/games/${id}?key=${API_KEY}`
+  );
+
+  if (!response.ok) {
+    throw new Error("Nie udało się pobrać szczegółów gry");
+  }
+
+  return await response.json();
+}
