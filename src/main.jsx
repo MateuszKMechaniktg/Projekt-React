@@ -2,7 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 
-import './global.css'
+import './styles/global.css'
 import { FavoritesProvider } from './context/FavoritesContext.jsx'
 import App from './App.jsx'
 

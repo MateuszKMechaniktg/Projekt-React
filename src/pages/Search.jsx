@@ -7,12 +7,12 @@ import "../styles/header.css";
 function Search() {
     const [search, setSearch] = useState("");
     const [query, setQuery] = useState("");
+    const [genre, setGenre] = useState("");
 
-    const { games, loading, error } = useGames(query);
+    const { games, genres, loading, error } = useGames(query, genre);
 
     const handleSubmit = (e) => {
         e.preventDefault();
-
         setQuery(search.trim());
     };
 
@@ -27,8 +27,22 @@ function Search() {
                         placeholder="Wpisz nazwę gry..."
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
-                        minLength="1"
                     />
+
+                    <div className="select-wrapper">
+                        <select
+                            value={genre}
+                            onChange={(e) => setGenre(e.target.value)}
+                        >
+                            <option value="">Wszystkie</option>
+
+                            {genres.map((item) => (
+                                <option key={item.id} value={item.slug}>
+                                    {item.name}
+                                </option>
+                            ))}
+                        </select>
+                    </div>
 
                     <button type="submit">
                         Szukaj
@@ -37,19 +51,22 @@ function Search() {
             </header>
 
             {loading && (
-                <p className="loader">
-                    Ładowanie gier...
-                </p>
+                <p className="loader">Ładowanie gier...</p>
             )}
 
             {error && <p className="error-message">{error}</p>}
 
-            {!loading && !error && query && games.length === 0 && (
-                <p className="error-message">Nie znaleziono gier.</p>
+            {!loading && !error && (query || genre) && games.length === 0 && (
+                <p className="error-message">
+                    Nie znaleziono gier.
+                </p>
             )}
 
-            {!loading && !error && query && games.length > 0 && (
-                <GameList games={games} />
+            {!loading && !error && (query || genre) && games.length > 0 && (
+                <>
+                    <h2>Wyniki wyszukiwania</h2>
+                    <GameList games={games} />
+                </>
             )}
         </div>
     );
