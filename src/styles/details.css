@@ -51,7 +51,7 @@ h1 {
     color: white;
 }
 
-.rating {
+.ratings {
     color: #ffbe00;
     font-size: 18px;
     font-weight: bold;
@@ -61,6 +61,7 @@ h1 {
     padding-top: 10px;
     border-top: 2px solid #7865ff;
 }
+
 
 @media (max-width: 768px) {
     .container {
@@ -83,4 +84,38 @@ h1 {
     h2 {
         font-size: 21px;
     }
+}
+
+
+.favorite {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    margin-bottom: 15px;
+    background-color: #292d3e;
+    color: white;
+    border: 1px solid #7865ff;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.favorite:hover {
+    background-color: #7865ff;
+}
+
+.favorite.active {
+    background-color: #7865ff;
+}
+
+.website a {
+    color: #6c8cff;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+.website a:hover {
+    color: #91a8ff;
 }
