@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { getGames, getGenres, getTags } from "../services/api";
 
-function useGames(search = "", genre = "", tag = "") {
+function useGames(search = "", genre = "", tag = "", ordering = "-added") {
     const [games, setGames] = useState([]);
     const [genres, setGenres] = useState([]);
     const [tags, setTags] = useState([]);
@@ -18,7 +18,7 @@ function useGames(search = "", genre = "", tag = "") {
                 setError("");
                 setPage(1);
                 setHasMore(true);
-                const data = await getGames(search, genre, tag, 1);
+                const data = await getGames(search, genre, tag, 1, ordering);
 
                 setGames(data.games);
                 setHasMore(Boolean(data.next));
@@ -31,7 +31,7 @@ function useGames(search = "", genre = "", tag = "") {
         };
 
         fetchGames();
-    }, [search, genre, tag]);
+    }, [search, genre, tag, ordering]);
 
     const loadMore = async () => {
         if (loadingMore || !hasMore || loading) return;
@@ -40,7 +40,7 @@ function useGames(search = "", genre = "", tag = "") {
             setLoadingMore(true);
 
             const nextPage = page + 1;
-            const data = await getGames(search, genre, tag, nextPage);
+            const data = await getGames(search, genre, tag, nextPage, ordering);
 
             setGames(prevGames => [
                 ...prevGames,

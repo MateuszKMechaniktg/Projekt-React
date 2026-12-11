@@ -10,9 +10,10 @@ function Search() {
     const [tag, setTag] = useState("");
     const [filters, setFilters] = useState({ search: "", genre: "", tag: "" });
     const [validationError, setValidationError] = useState("");
+    const [ordering, setOrdering] = useState("-added");
 
     const { games, genres, tags, loading, error, loadingMore, hasMore, loadMore } =
-        useGames(filters.search, filters.genre, filters.tag);
+        useGames(filters.search, filters.genre, filters.tag, ordering);
 
     const handleSubmit = (e) => {
         e.preventDefault();
@@ -79,6 +80,21 @@ function Search() {
                                     {item.name}
                                 </option>
                             ))}
+                        </select>
+                    </div>
+
+                    <div className="select-wrapper">
+                        <select
+                            value={ordering}
+                            onChange={(e) => setOrdering(e.target.value)}
+                        >
+                            <option value="-added">Najpopularniejsze</option>
+                            <option value="-rating">Najwyżej oceniane</option>
+                            <option value="rating">Najniżej oceniane</option>
+                            <option value="-released">Najnowsze</option>
+                            <option value="released">Najstarsze</option>
+                            <option value="name">Nazwa A-Z</option>
+                            <option value="-name">Nazwa Z-A</option>
                         </select>
                     </div>
 
