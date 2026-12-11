@@ -1,19 +1,21 @@
+import { lazy, Suspense } from "react";
 import { Routes, Route } from "react-router-dom";
 
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
-import Home from "./pages/Home";
-import Search from "./pages/Search";
-import NotFound from "./pages/NotFound";
-import Favorites from "./pages/Favorites";
-import GameDetails from "./pages/GameDetails";
+
+const Home = lazy(() => import("./pages/Home"));
+const Search = lazy(() => import("./pages/Search"));
+const Favorites = lazy(() => import("./pages/Favorites"));
+const GameDetails = lazy(() => import("./pages/GameDetails"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 function App() {
   return (
     <>
       <Navbar />
 
-      <main>
+      <Suspense fallback={<p>Ładowanie stron...</p>}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/search" element={<Search />} />
@@ -21,7 +23,7 @@ function App() {
           <Route path="/favorites" element={<Favorites />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
-      </main>
+      </Suspense>
 
       <Footer />
     </>
