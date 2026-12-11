@@ -86,3 +86,26 @@ export async function getGameDetails(id) {
 
   return await response.json();
 }
+
+
+
+const SUGGESTIONS_URL = "https://jsonplaceholder.typicode.com/posts";
+
+// RAWG nie udostępnia endpointu POST do wysyłania propozycji gier, więc poniższa funkcja jest jedynie przykładem i nie będzie działać w rzeczywistości.
+export async function createGameSuggestion(suggestion) {
+  const response = await fetch(SUGGESTIONS_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      title: suggestion.title,
+      body: suggestion.reason,
+      userId: 1
+    })
+  });
+
+  if (!response.ok) {
+    throw new Error("Nie udało się wysłać propozycji gry");
+  }
+
+  return await response.json();
+}

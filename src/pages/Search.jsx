@@ -9,13 +9,22 @@ function Search() {
     const [genre, setGenre] = useState("");
     const [tag, setTag] = useState("");
     const [filters, setFilters] = useState({ search: "", genre: "", tag: "" });
+    const [validationError, setValidationError] = useState("");
 
     const { games, genres, tags, loading, error, loadingMore, hasMore, loadMore } =
         useGames(filters.search, filters.genre, filters.tag);
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        setFilters({ search: search.trim(), genre, tag });
+        const cleanSearch = search.trim();
+
+        if (!cleanSearch && !genre && !tag) {
+            setValidationError("Wpisz nazwę gry albo wybierz gatunek lub tag.");
+            return;
+        }
+
+        setValidationError("");
+        setFilters({ search: cleanSearch, genre, tag });
     };
 
     return (
@@ -28,14 +37,21 @@ function Search() {
                         type="text"
                         placeholder="Wpisz nazwę gry..."
                         value={search}
-                        onChange={(e) => setSearch(e.target.value)}
+                        maxLength={80}
+                        onChange={(e) => {
+                            setSearch(e.target.value);
+                            setValidationError("");
+                        }}
                     />
 
 
                     <div className="select-wrapper">
                         <select
                             value={genre}
-                            onChange={(e) => setGenre(e.target.value)}
+                            onChange={(e) => {
+                                setGenre(e.target.value);
+                                setValidationError("");
+                            }}
                         >
                             <option value="">Gatunki</option>
 
@@ -51,7 +67,10 @@ function Search() {
                     <div className="select-wrapper">
                         <select
                             value={tag}
-                            onChange={(e) => setTag(e.target.value)}
+                            onChange={(e) => {
+                                setTag(e.target.value);
+                                setValidationError("");
+                            }}
                         >
                             <option value="">Tagi</option>
 
@@ -67,6 +86,7 @@ function Search() {
                         Szukaj
                     </button>
                 </form>
+                {validationError && <p className="error-message" role="alert">{validationError}</p>}
             </header>
 
             {loading && (

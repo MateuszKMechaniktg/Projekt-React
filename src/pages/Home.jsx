@@ -1,6 +1,7 @@
 import useGames from "../hooks/useGames";
 import GameList from "../components/GameList";
 import "../styles/header.css";
+import GameSuggestionForm from "../components/GameSuggestionForm";
 
 function Home() {
     const { games, loading, error, loadingMore, hasMore, loadMore } = useGames();
@@ -39,6 +40,7 @@ function Home() {
                     {loadingMore ? "Ładowanie..." : "Wczytaj więcej gier"}
                 </button>
             )}
+            <GameSuggestionForm />
         </div>
     );
 }
