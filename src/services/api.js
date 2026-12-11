@@ -2,10 +2,11 @@ const API_KEY = import.meta.env.VITE_RAWG_API_KEY;
 
 const BASE_URL = "https://api.rawg.io/api";
 
-export async function getGames(search = "", genre = "", tag = "") {
+export async function getGames(search = "", genre = "", tag = "", page = 1) {
   const params = new URLSearchParams({
     key: API_KEY,
     page_size: 20,
+    page: page,
     exclude_additions: "true"
   });
 
@@ -31,11 +32,14 @@ export async function getGames(search = "", genre = "", tag = "") {
 
   const data = await response.json();
 
-  return data.results.filter(
-    (game) =>
-      game.rating >= 2 &&
-      game.ratings_count >= 3
-  );
+  return {
+    games: data.results.filter(
+      (game) =>
+        game.rating >= 2 &&
+        game.ratings_count >= 3
+    ),
+    next: data.next
+  };
 }
 
 

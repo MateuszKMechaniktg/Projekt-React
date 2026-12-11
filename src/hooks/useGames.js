@@ -6,17 +6,22 @@ function useGames(search = "", genre = "", tag = "") {
     const [genres, setGenres] = useState([]);
     const [tags, setTags] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [loadingMore, setLoadingMore] = useState(false);
+    const [hasMore, setHasMore] = useState(true);
     const [error, setError] = useState("");
-
+    const [page, setPage] = useState(1);
 
     useEffect(() => {
         const fetchGames = async () => {
             try {
                 setLoading(true);
                 setError("");
+                setPage(1);
+                setHasMore(true);
+                const data = await getGames(search, genre, tag, 1);
 
-                const data = await getGames(search, genre, tag);
-                setGames(data);
+                setGames(data.games);
+                setHasMore(Boolean(data.next));
             } catch (error) {
                 setError("Nie udało się pobrać gier.");
                 setGames([]);
@@ -28,6 +33,28 @@ function useGames(search = "", genre = "", tag = "") {
         fetchGames();
     }, [search, genre, tag]);
 
+    const loadMore = async () => {
+        if (loadingMore || !hasMore || loading) return;
+
+        try {
+            setLoadingMore(true);
+
+            const nextPage = page + 1;
+            const data = await getGames(search, genre, tag, nextPage);
+
+            setGames(prevGames => [
+                ...prevGames,
+                ...data.games
+            ]);
+
+            setPage(nextPage);
+            setHasMore(Boolean(data.next));
+        } catch (error) {
+            setError("Nie udało się pobrać kolejnych gier.");
+        } finally {
+            setLoadingMore(false);
+        }
+    };
 
     useEffect(() => {
         const fetchGenres = async () => {
@@ -42,7 +69,6 @@ function useGames(search = "", genre = "", tag = "") {
         fetchGenres();
     }, []);
 
-
     useEffect(() => {
         const fetchTags = async () => {
             try {
@@ -56,7 +82,7 @@ function useGames(search = "", genre = "", tag = "") {
         fetchTags();
     }, []);
 
-    return { games, genres, tags, loading, error };
+    return { games, genres, tags, loading, error, loadingMore, hasMore, loadMore };
 }
 
 export default useGames;

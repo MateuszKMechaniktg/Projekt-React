@@ -3,7 +3,7 @@ import GameList from "../components/GameList";
 import "../styles/header.css";
 
 function Home() {
-    const { games, loading, error } = useGames();
+    const { games, loading, error, loadingMore, hasMore, loadMore } = useGames();
 
     return (
         <>
@@ -15,11 +15,11 @@ function Home() {
 
                 <h2>Popularne gry</h2>
 
-                {loading &&
+                {loading && (
                     <p className="loader">
                         Ładowanie gier...
                     </p>
-                }
+                )}
 
                 {error && <p>{error}</p>}
 
@@ -27,8 +27,18 @@ function Home() {
                     <p>Nie znaleziono gier.</p>
                 )}
 
-                {!loading && !error && (
+                {!loading && !error &&  games.length > 0 && (
                     <GameList games={games} />
+                )}
+
+                {!loading && hasMore && games.length > 0 && (
+                    <button 
+                        className="load-more"
+                        onClick={loadMore}
+                        disabled={loadingMore}
+                    >
+                        {loadingMore? "Ładowanie..." : "Wczytaj więcej gier"}
+                    </button>
                 )}
             </div>
         </>

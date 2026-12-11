@@ -10,7 +10,7 @@ function Search() {
     const [genre, setGenre] = useState("");
     const [tag, setTag] = useState("");
 
-    const { games, genres, tags, loading, error } =
+    const { games, genres, tags, loading, error, loadingMore, hasMore, loadMore } =
         useGames(query, genre, tag);
 
     const handleSubmit = (e) => {
@@ -85,6 +85,16 @@ function Search() {
                 <>
                     <h2>Wyniki wyszukiwania</h2>
                     <GameList games={games} />
+
+                    {hasMore && (
+                        <button
+                            className="load-more"
+                            onClick={loadMore}
+                            disabled={loadingMore}
+                        >
+                            {loadingMore ? "Ładowanie..." : "Wczytaj więcej gier"}
+                        </button>
+                    )}
                 </>
             )}
         </div>
