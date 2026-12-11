@@ -6,16 +6,16 @@ import "../styles/form.css";
 
 function Search() {
     const [search, setSearch] = useState("");
-    const [query, setQuery] = useState("");
     const [genre, setGenre] = useState("");
     const [tag, setTag] = useState("");
+    const [filters, setFilters] = useState({ search: "", genre: "", tag: "" });
 
     const { games, genres, tags, loading, error, loadingMore, hasMore, loadMore } =
-        useGames(query, genre, tag);
+        useGames(filters.search, filters.genre, filters.tag);
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        setQuery(search.trim());
+        setFilters({ search: search.trim(), genre, tag });
     };
 
     return (
@@ -73,15 +73,17 @@ function Search() {
                 <p className="loader">Ładowanie gier...</p>
             )}
 
-            {error && (<p className="error-message">{error}</p>)}
+            {error && (
+                <p className="error-message">{error}</p>
+            )}
 
-            {!loading && !error && (query || genre || tag) && games.length === 0 && (
+            {!loading && !error && games.length === 0 && (
                 <p className="error-message">
                     Nie znaleziono gier.
                 </p>
             )}
 
-            {!loading && !error && (query || genre || tag) && games.length > 0 && (
+            {!loading && !error && games.length > 0 && (
                 <>
                     <h2>Wyniki wyszukiwania</h2>
                     <GameList games={games} />

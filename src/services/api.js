@@ -35,7 +35,6 @@ export async function getGames(search = "", genre = "", tag = "", page = 1) {
   return {
     games: data.results.filter(
       (game) =>
-        game.rating >= 2 &&
         game.ratings_count >= 3
     ),
     next: data.next
