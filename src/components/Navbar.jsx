@@ -2,7 +2,7 @@ import { NavLink } from "react-router-dom";
 import { FaGamepad, FaStar } from "react-icons/fa";
 import { FaMagnifyingGlass } from "react-icons/fa6";
 import { useFavorites } from "../context/FavoritesContext";
-import "../styles/Navbar.css";
+import "../styles/navbar.css";
 
 function Navbar() {
     const { favorites } = useFavorites();

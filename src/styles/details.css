@@ -1,54 +1,25 @@
-.container {
-    max-width: 1200px;
-    margin: 50px auto;
+.details-container {
     padding-bottom: 40px;
+    line-height: 1.8;
+    font-size: 17px;
 }
 
 
 img {
     width: 100%;
-    height: auto;
-    max-height: none;
     object-fit: contain;
     border-radius: 15px;
-    margin-bottom: 25px;
+    
     border: 1px solid #292d3e;
 }
 
-p {
-    font-size: 17px;
-    margin-bottom: 15px;
-    line-height: 1.6;
-}
-
 h2 {
-    color: white;
-    font-size: 25px;
     margin-top: 35px;
-    margin-bottom: 15px;
-    padding-left: 12px;
-    border-left: 4px solid #7865ff;
-}
-
-div {
-    font-size: 16px;
-    line-height: 1.8;
-}
-
-div p {
-    margin-bottom: 15px;
-}
-
-div img {
-    max-width: 100%;
-    height: auto;
-    border-radius: 10px;
 }
 
 h1 {
     font-size: 38px;
     margin: 25px 0 15px;
-    color: white;
 }
 
 .ratings {
@@ -73,10 +44,6 @@ h1 {
         font-size: 27px;
     }
 
-    img {
-        max-height: 280px;
-    }
-
     p {
         font-size: 15px;
     }
@@ -92,7 +59,7 @@ h1 {
     align-items: center;
     gap: 10px;
     padding: 12px 20px;
-    margin-bottom: 15px;
+    margin: 25px 0 15px;
     background-color: #292d3e;
     color: white;
     border: 1px solid #7865ff;

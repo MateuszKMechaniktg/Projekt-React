@@ -2,7 +2,7 @@ import { useParams } from "react-router-dom";
 import { FaHeart } from "react-icons/fa";
 import useGameDetails from "../hooks/useGameDetails";
 import { useFavorites } from "../context/FavoritesContext";
-import "../styles/Details.css";
+import "../styles/details.css";
 
 function GameDetails() {
     const { id } = useParams();
@@ -36,7 +36,7 @@ function GameDetails() {
     };
 
     return (
-        <div className="container">
+        <div className="container details-container">
             <h1>{game.name}</h1>
 
             <img

@@ -27,37 +27,36 @@ a {
   border-left: 5px solid #7865ff;
 }
 
-.loader {
+.loader,
+.error-message {
   text-align: center;
   padding: 40px;
   font-size: 40px;
 }
 
 .error-message {
-  text-align: center;
-  padding: 40px;
-  font-size: 40px;
   color: #ff4d4d;
 }
 
 .load-more {
-    display: block;
-    margin: 40px auto;
-    padding: 15px 40px;
-    background: linear-gradient(135deg, #7865ff, #6048e8);
-    color: white;
-    border: none;
-    border-radius: 12px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
+  display: block;
+  margin: 40px auto;
+  padding: 15px 40px;
+  background: #735cf5;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
 }
 
 .load-more:hover {
-    background: linear-gradient(135deg, #8979ff, #735cf5);
+  background: #7865ff;
+  transition: 0.3s;
 }
 
 .load-more:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
+  opacity: 0.6;
+  cursor: not-allowed;
 }
